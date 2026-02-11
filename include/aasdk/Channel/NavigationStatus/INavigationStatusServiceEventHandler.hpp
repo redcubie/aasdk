@@ -19,6 +19,8 @@
 #pragma once
 
 #include <aap_protobuf/service/control/message/ChannelOpenRequest.pb.h>
+#include <aap_protobuf/service/navigationstatus/message/NavigationCurrentPosition.pb.h>
+#include <aap_protobuf/service/navigationstatus/message/NavigationState.pb.h>
 #include <aap_protobuf/service/navigationstatus/message/NavigationNextTurnDistanceEvent.pb.h>
 #include <aap_protobuf/service/navigationstatus/message/NavigationNextTurnEvent.pb.h>
 #include <aap_protobuf/service/navigationstatus/message/NavigationStatus.pb.h>
@@ -44,6 +46,10 @@ namespace aasdk::channel::navigationstatus {
 
     virtual void
     onDistanceEvent(const aap_protobuf::service::navigationstatus::message::NavigationNextTurnDistanceEvent &distanceEvent) = 0;
+
+    virtual void onStateUpdate(const aap_protobuf::service::navigationstatus::message::NavigationState &navState) = 0;
+
+    virtual void onCurrentPosition(const aap_protobuf::service::navigationstatus::message::NavigationCurrentPosition &currentPosition) = 0;
   };
 
 }

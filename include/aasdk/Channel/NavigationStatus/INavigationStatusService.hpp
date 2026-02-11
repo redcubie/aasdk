@@ -38,9 +38,8 @@ namespace aasdk::channel::navigationstatus {
 
     virtual void receive(INavigationStatusServiceEventHandler::Pointer eventHandler) = 0;
 
-    virtual void
-    sendChannelOpenResponse(const aap_protobuf::service::control::message::ChannelOpenResponse &response,
-                            SendPromise::Pointer promise) = 0;
+    virtual void sendChannelOpenResponse(const aap_protobuf::service::control::message::ChannelOpenResponse &response,
+                                         SendPromise::Pointer promise) = 0;
   };
 
 }

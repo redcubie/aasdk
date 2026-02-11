@@ -41,20 +41,21 @@ namespace aasdk::channel::navigationstatus {
   private:
     using std::enable_shared_from_this<NavigationStatusService>::shared_from_this;
 
-    void
-    messageHandler(messenger::Message::Pointer message, INavigationStatusServiceEventHandler::Pointer eventHandler);
+    void messageHandler(messenger::Message::Pointer message, INavigationStatusServiceEventHandler::Pointer eventHandler);
 
     void handleChannelOpenRequest(const common::DataConstBuffer &payload,
                                   INavigationStatusServiceEventHandler::Pointer eventHandler);
 
-    void handleStatusUpdate(const common::DataConstBuffer &payload,
-                            INavigationStatusServiceEventHandler::Pointer eventHandler);
+    void handleStatusUpdate(const common::DataConstBuffer &payload, INavigationStatusServiceEventHandler::Pointer eventHandler);
 
-    void
-    handleTurnEvent(const common::DataConstBuffer &payload, INavigationStatusServiceEventHandler::Pointer eventHandler);
+    void handleTurnEvent(const common::DataConstBuffer &payload, INavigationStatusServiceEventHandler::Pointer eventHandler);
 
-    void handleDistanceEvent(const common::DataConstBuffer &payload,
-                             INavigationStatusServiceEventHandler::Pointer eventHandler);
+    void handleDistanceEvent(const common::DataConstBuffer &payload, INavigationStatusServiceEventHandler::Pointer eventHandler);
+
+    void handleState(const common::DataConstBuffer &payload, INavigationStatusServiceEventHandler::Pointer eventHandler);
+
+    void handleCurrentPosition(const common::DataConstBuffer &payload,
+                               INavigationStatusServiceEventHandler::Pointer eventHandler);
   };
 
 }
