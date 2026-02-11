@@ -36,7 +36,7 @@ namespace aasdk::channel::phonestatus {
 
     virtual void onChannelOpenRequest(const aap_protobuf::service::control::message::ChannelOpenRequest &request) = 0;
 
-    virtual void onPhoneStatusEvent(const aap_protobuf::service::phonestatus::message::PhoneStatus &status);
+    virtual void onPhoneStatusEvent(const aap_protobuf::service::phonestatus::message::PhoneStatus &status) = 0;
 
     virtual void onChannelError(const error::Error &e) = 0;
   };
