@@ -23,7 +23,7 @@
 #include "aasdk/Channel/IChannel.hpp"
 #include "aasdk/Messenger/ChannelId.hpp"
 #include <aap_protobuf/service/control/message/ChannelOpenResponse.pb.h>
-#include <aap_protobuf/service/wifiprojection/message/WifiCredentialsResponse.pb.h>
+#include <aap_protobuf/service/phonestatus/message/PhoneStatusInput.pb.h>
 #include "IPhoneStatusServiceEventHandler.hpp"
 
 namespace aasdk::channel::phonestatus {
@@ -42,5 +42,7 @@ namespace aasdk::channel::phonestatus {
     sendChannelOpenResponse(const aap_protobuf::service::control::message::ChannelOpenResponse &response,
                             SendPromise::Pointer promise) = 0;
 
+    virtual void sendPhoneStatusInput(const aap_protobuf::service::phonestatus::message::PhoneStatusInput &indication,
+                              SendPromise::Pointer promise) = 0;
   };
 }

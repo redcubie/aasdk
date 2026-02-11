@@ -72,11 +72,36 @@ namespace aasdk::channel::phonestatus {
         this->handleChannelOpenRequest(payload, std::move(eventHandler));
         break;
       case aap_protobuf::service::phonestatus::PhoneStatusMessageId::PHONE_STATUS:
-      case aap_protobuf::service::phonestatus::PhoneStatusMessageId::PHONE_STATUS_INPUT:
+        this->handlePhoneStatusEvent(payload, std::move(eventHandler));
+        break;
       default:
         AASDK_LOG(error) << "[PhoneStatusService] Message Id not Handled: " << messageId.getId();
         this->receive(std::move(eventHandler));
         break;
+    }
+  }
+
+  void PhoneStatusService::sendPhoneStatusInput(const aap_protobuf::service::phonestatus::message::PhoneStatusInput &indication,
+                                                SendPromise::Pointer promise) {
+    AASDK_LOG_CHANNEL_PHONE_STATUS(debug, "sendPhoneStatusInput()");
+    auto message(
+        std::make_shared<messenger::Message>(channelId_, messenger::EncryptionType::ENCRYPTED, messenger::MessageType::SPECIFIC));
+    message->insertPayload(
+        messenger::MessageId(aap_protobuf::service::phonestatus::PhoneStatusMessageId::PHONE_STATUS_INPUT).getData());
+    message->insertPayload(indication);
+
+    this->send(std::move(message), std::move(promise));
+  }
+
+  void PhoneStatusService::handlePhoneStatusEvent(const common::DataConstBuffer &payload,
+                                                  IPhoneStatusServiceEventHandler::Pointer eventHandler) {
+    AASDK_LOG_CHANNEL_PHONE_STATUS(debug, "handlePhoneStatusEvent()");
+    aap_protobuf::service::phonestatus::message::PhoneStatus statusEvent;
+    if (statusEvent.ParseFromArray(payload.cdata, payload.size)) {
+      eventHandler->onPhoneStatusEvent(statusEvent);
+    } else {
+      eventHandler->onChannelError(error::Error(error::ErrorCode::PARSE_PAYLOAD));
+      AASDK_LOG(error) << "[PhoneStatusService] encountered error with message: " << dump(payload);
     }
   }
 
