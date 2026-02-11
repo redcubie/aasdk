@@ -5,8 +5,8 @@ message(STATUS "AASDK Library")
 message(STATUS "Cross Compiling?")
 
 # Options to skip building dependencies
-option(SKIP_BUILD_PROTOBUF "Skip building protobuf, use system-installed version" OFF)
-option(SKIP_BUILD_ABSL "Skip building Abseil, use system-installed version" OFF)
+option(SKIP_BUILD_PROTOBUF "Skip building protobuf, use system-installed version" ON)
+option(SKIP_BUILD_ABSL "Skip building Abseil, use system-installed version" ON)
 
 # Cross Compiling Architecture and Package Architecture Detection
 if( TARGET_ARCH STREQUAL "amd64" )
