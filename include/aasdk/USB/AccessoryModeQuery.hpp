@@ -20,7 +20,10 @@
 
 #include <utility>
 #include <boost/asio.hpp>
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
 #include <libusb.h>
+#pragma GCC diagnostic pop
 #include <list>
 #include <aasdk/USB/IUSBEndpoint.hpp>
 #include <aasdk/USB/IUSBWrapper.hpp>

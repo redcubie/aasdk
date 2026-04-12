@@ -21,7 +21,10 @@
 #include <memory>
 #include <utility>
 #include <boost/asio.hpp>
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
 #include <libusb.h>
+#pragma GCC diagnostic pop
 #include <aasdk/IO/Promise.hpp>
 #include <aasdk/USB/IUSBEndpoint.hpp>
 
